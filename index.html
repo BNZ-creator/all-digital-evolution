@@ -1,0 +1,711 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ALL DIGITAL EVOLUTION (ADE) — Solutions numériques, produits digitaux & formations</title>
+<meta name="description" content="ALL DIGITAL EVOLUTION (ADE) : boutique de produits numériques, formations en ligne (Excel, SYSCOHADA, Business Intelligence) et services digitaux pour entreprises et PME." />
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0b1f3a; --navy2:#123056; --navy3:#1b4479;
+  --sky:#e8f1fb; --sky2:#cfe3f7; --blue:#2f6fbf;
+  --gold:#e8a13a; --gold2:#f5b942; --orange:#f07d1a;
+  --txt:#1e2a3a; --muted:#5a6b80; --white:#ffffff;
+  --radius:16px; --shadow:0 10px 30px rgba(11,31,58,.10);
+  --shadow-sm:0 4px 14px rgba(11,31,58,.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{width:min(1160px,92%);margin:0 auto}
+h1,h2,h3,h4{color:var(--navy);line-height:1.25}
+.section{padding:72px 0}
+.section.alt{background:var(--sky)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:var(--sky2);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.section h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:14px}
+.section .lead{color:var(--muted);max-width:720px;font-size:1.05rem}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+/* ============ BOUTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--orange));color:#fff;box-shadow:0 6px 18px rgba(240,125,26,.30)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.btn-sm{padding:9px 18px;font-size:.88rem}
+
+/* ============ HEADER / NAV ============ */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--sky2);box-shadow:0 2px 14px rgba(11,31,58,.05)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy3));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.03em;box-shadow:var(--shadow-sm);position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));border:2px solid #fff}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-text b{color:var(--navy);font-size:1.02rem;letter-spacing:.02em}
+.logo-text span{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:600}
+nav ul{display:flex;gap:4px}
+nav a{padding:9px 13px;border-radius:9px;font-weight:600;font-size:.93rem;color:var(--txt);transition:background .2s,color .2s}
+nav a:hover{background:var(--sky);color:var(--navy)}
+nav a.active{background:var(--navy);color:#fff}
+.nav-cta{margin-left:8px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2.5px;background:var(--navy);margin:5px 0;border-radius:2px;transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ============ PAGES (SPA) ============ */
+.page{display:none;animation:fade .45s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ============ HERO ============ */
+.hero{background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,var(--navy3) 100%);color:#fff;position:relative;overflow:hidden;padding:96px 0 110px}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(47,111,191,.45),transparent 65%);top:-160px;right:-120px}
+.hero::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(232,161,58,.28),transparent 65%);bottom:-140px;left:-100px}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero .eyebrow{background:rgba(255,255,255,.12);color:var(--gold2)}
+.hero h1{color:#fff;font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.sub{color:#c9d8ec;font-size:1.1rem;max-width:560px;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-visual{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:26px;backdrop-filter:blur(6px)}
+.hero-visual .kpi{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.hero-visual .kpi:last-child{margin-bottom:0}
+.hero-visual .kpi b{font-size:1.35rem;color:#fff}
+.hero-visual .kpi small{display:block;color:#aebfd8;font-size:.8rem}
+.hero-visual .ic{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-visual .ic svg{width:22px;height:22px;stroke:#fff}
+
+/* ============ GRILLES & CARTES ============ */
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--sky2);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--blue)}
+.card .ic{width:52px;height:52px;border-radius:13px;background:var(--sky);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .ic svg{width:26px;height:26px;stroke:var(--blue)}
+.card h3{font-size:1.12rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.94rem}
+.card .tag{display:inline-block;margin-top:14px;font-size:.8rem;font-weight:700;color:var(--orange);background:#fdeee0;padding:4px 12px;border-radius:999px}
+.card .num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
+
+/* ============ BANNIÈRES INTERNES ============ */
+.pagehero{background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;padding:64px 0;text-align:center;position:relative;overflow:hidden}
+.pagehero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(47,111,191,.35),transparent 55%),radial-gradient(circle at 15% 85%,rgba(232,161,58,.2),transparent 50%)}
+.pagehero .container{position:relative;z-index:2}
+.pagehero h1{color:#fff;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+.pagehero p{color:#c9d8ec;max-width:680px;margin:0 auto;font-size:1.05rem}
+
+/* ============ TIMELINE / VALEURS ============ */
+.timeline{position:relative;padding-left:34px;border-left:3px solid var(--sky2)}
+.timeline .tl-item{position:relative;padding-bottom:30px}
+.timeline .tl-item::before{content:"";position:absolute;left:-43px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--sky2)}
+.timeline h3{margin-bottom:6px}
+.timeline p{color:var(--muted)}
+.valeurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.valeur{background:#fff;border:1px solid var(--sky2);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.valeur b{color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.valeur b::before{content:"";width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--gold),var(--orange))}
+.valeur p{color:var(--muted);font-size:.92rem}
+
+/* ============ BOUTIQUE ============ */
+.filtres{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.filtre{padding:9px 18px;border-radius:999px;border:1.5px solid var(--sky2);background:#fff;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer;transition:.2s}
+.filtre:hover{border-color:var(--blue);color:var(--blue)}
+.filtre.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.produit{display:flex;flex-direction:column}
+.produit .thumb{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative;overflow:hidden}
+.produit .thumb svg{width:52px;height:52px;stroke:#fff}
+.t-ebook{background:linear-gradient(135deg,var(--navy),var(--blue))}
+.t-excel{background:linear-gradient(135deg,#1e7145,#3aa76d)}
+.t-modele{background:linear-gradient(135deg,var(--navy3),#5a8fd4)}
+.t-video{background:linear-gradient(135deg,var(--gold),var(--orange))}
+.prix{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between}
+.prix b{color:var(--navy);font-size:1.2rem}
+.badge-c{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--navy);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+/* fiche produit (modal) */
+.modal-bg{position:fixed;inset:0;background:rgba(11,31,58,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:32px;position:relative;animation:fade .3s ease}
+.modal h3{font-size:1.4rem;margin-bottom:4px}
+.modal .cat{color:var(--blue);font-weight:700;font-size:.85rem;margin-bottom:14px;display:block}
+.modal .fermer{position:absolute;top:14px;right:16px;background:var(--sky);border:0;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--navy);font-weight:700}
+.modal ul.fiches{margin:14px 0 20px}
+.modal ul.fiches li{padding:7px 0 7px 26px;position:relative;color:var(--muted);font-size:.95rem;border-bottom:1px dashed var(--sky2)}
+.modal ul.fiches li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+
+/* ============ FORMATIONS ============ */
+.formation{border-left:5px solid var(--gold)}
+.formation .meta{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.formation .meta span{font-size:.82rem;color:var(--muted);background:var(--sky);padding:5px 12px;border-radius:999px;font-weight:600}
+.programme{margin-top:12px;border-top:1px dashed var(--sky2);padding-top:12px}
+.programme li{font-size:.9rem;color:var(--muted);padding:4px 0 4px 22px;position:relative}
+.programme li::before{content:"▸";position:absolute;left:0;color:var(--blue)}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.info-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.info-item .ic{width:46px;height:46px;border-radius:12px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-item .ic svg{width:22px;height:22px;stroke:var(--blue)}
+.info-item b{color:var(--navy);display:block}
+.info-item a,.info-item p{color:var(--muted);font-size:.95rem;word-break:break-all}
+.info-item a:hover{color:var(--blue)}
+.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.social{width:46px;height:46px;border-radius:12px;background:var(--navy);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.social:hover{transform:translateY(-3px);background:var(--blue)}
+.social svg{width:22px;height:22px;fill:#fff}
+.form{background:#fff;border:1px solid var(--sky2);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm)}
+.form label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px;color:var(--navy)}
+.form input,.form textarea,.form select{width:100%;padding:12px 14px;border:1.5px solid var(--sky2);border-radius:10px;font-size:.95rem;font-family:inherit;margin-bottom:16px;transition:border-color .2s}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--blue)}
+.form .ok{display:none;background:#e7f6ec;color:#1e7145;padding:12px 16px;border-radius:10px;font-weight:600;font-size:.92rem;margin-bottom:14px}
+
+/* ============ CTA FINAL ============ */
+.cta-band{background:linear-gradient(120deg,var(--navy),var(--navy3));border-radius:22px;color:#fff;padding:54px 40px;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(232,161,58,.35),transparent 65%)}
+.cta-band h2{color:#fff;font-size:clamp(1.4rem,2.8vw,2rem)}
+.cta-band p{color:#c9d8ec;max-width:560px}
+
+/* ============ FOOTER ============ */
+footer{background:var(--navy);color:#b9c9de;margin-top:80px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding:60px 0 40px}
+footer h4{color:#fff;font-size:1rem;margin-bottom:16px}
+footer a{display:block;padding:4px 0;font-size:.92rem;color:#b9c9de;transition:color .2s}
+footer a:hover{color:var(--gold2)}
+footer .logo-text b{color:#fff}
+footer .logo-text span{color:var(--gold2)}
+.foot-desc{font-size:.92rem;margin-top:14px;max-width:300px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding:20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem}
+
+/* ============ ANIMATIONS ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero .container{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .burger{display:block}
+  nav ul{position:fixed;top:72px;right:-100%;width:min(320px,85vw);height:calc(100vh - 72px);background:#fff;flex-direction:column;padding:26px 20px;gap:8px;box-shadow:-8px 0 30px rgba(11,31,58,.12);transition:right .3s ease}
+  nav ul.open{right:0}
+  nav a{display:block;padding:13px 16px;font-size:1rem}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .section{padding:56px 0}
+  .cta-band{padding:40px 24px}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container nav">
+    <a class="logo" href="#" data-page="accueil">
+      <div class="logo-mark">ADE</div>
+      <div class="logo-text"><b>ALL DIGITAL EVOLUTION</b><span>Évolution numérique</span></div>
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#" data-page="accueil" class="active">Accueil</a></li>
+        <li><a href="#" data-page="apropos">À propos</a></li>
+        <li><a href="#" data-page="departements">Départements</a></li>
+        <li><a href="#" data-page="boutique">Boutique</a></li>
+        <li><a href="#" data-page="formations">Formations</a></li>
+        <li><a href="#" data-page="services">Services</a></li>
+        <li><a href="#" data-page="contact" class="nav-cta btn btn-gold btn-sm">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ==================== PAGE ACCUEIL ==================== -->
+<main id="app">
+<section class="page active" id="page-accueil">
+  <div class="hero">
+    <div class="container">
+      <div>
+        <span class="eyebrow">Entreprise numérique — Produits, formations & services digitaux</span>
+        <h1>Accélérez votre <em>évolution digitale</em> avec ALL DIGITAL EVOLUTION</h1>
+        <p class="sub">ADE conçoit des produits numériques, des formations en ligne professionnelles et des solutions digitales sur mesure pour transformer vos idées en résultats concrets.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-gold" data-page="boutique">Découvrir nos produits →</a>
+          <a href="#" class="btn btn-ghost" style="border-color:#fff;color:#fff" data-page="services">Découvrir nos services</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="kpi"><div class="ic">📈</div><div><b>+50</b><small>Produits numériques disponibles</small></div></div>
+        <div class="kpi"><div class="ic">🎓</div><div><b>5 filières</b><small>de formations en ligne</small></div></div>
+        <div class="kpi"><div class="ic">⚙️</div><div><b>100%</b><small>solutions adaptées à votre activité</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section center">
+    <div class="container">
+      <span class="eyebrow">Qui sommes-nous ?</span>
+      <h2>Une entreprise numérique tournée vers l'avenir</h2>
+      <p class="lead">ALL DIGITAL EVOLUTION (ADE) accompagne les entreprises, les PME et les professionnels dans leur transformation digitale, à travers des produits digitaux de qualité, des formations pratiques et des services numériques sur mesure.</p>
+      <div style="margin-top:22px"><a href="#" class="btn btn-navy" data-page="apropos">En savoir plus sur ADE</a></div>
+    </div>
+  </div>
+
+  <div class="section alt">
+    <div class="container">
+      <div class="center" style="margin-bottom:40px">
+        <span class="eyebrow">Nos activités</span>
+        <h2>Ce que nous faisons</h2>
+      </div>
+      <div class="grid g4">
+        <div class="card reveal"><div class="ic">🛒</div><h3>Boutique digitale</h3><p>Ebooks, fichiers Excel automatisés, modèles et outils numériques prêts à l'emploi, en téléchargement immédiat.</p><span class="tag">Produits digitaux</span></div>
+        <div class="card reveal"><div class="ic">🎓</div><h3>Formations en ligne</h3><p>Des formations vidéo et pratiques : Excel, comptabilité SYSCOHADA, gestion des PME, Business Intelligence et plus.</p><span class="tag">Montée en compétences</span></div>
+        <div class="card reveal"><div class="ic">💼</div><h3>Services digitaux</h3><p>Création de solutions numériques, automatisation Excel, accompagnement en gestion et informatique.</p><span class="tag">Sur mesure</span></div>
+        <div class="card reveal"><div class="ic">🚀</div><h3>Accompagnement</h3><p>Un partenaire de confiance pour structurer, digitaliser et développer durablement votre activité.</p><span class="tag">Croissance</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="center" style="margin-bottom:40px">
+        <span class="eyebrow">Boutique</span>
+        <h2>Nos produits numériques en vedette</h2>
+        <p class="lead">Téléchargez instantanément des ressources professionnelles prêtes à l'emploi.</p>
+      </div>
+      <div class="grid g4" id="home-produits"></div>
+      <div class="center" style="margin-top:34px"><a href="#" class="btn btn-gold" data-page="boutique">Voir toute la boutique →</a></div>
+    </div>
+  </div>
+
+  <div class="section alt">
+    <div class="container">
+      <div class="center" style="margin-bottom:40px">
+        <span class="eyebrow">Formations</span>
+        <h2>Développez vos compétences</h2>
+      </div>
+      <div class="grid g3" id="home-formations"></div>
+      <div class="center" style="margin-top:34px"><a href="#" class="btn btn-navy" data-page="formations">Découvrir nos formations →</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Prêt à faire évoluer votre activité ?</h2>
+          <p>Nos équipes vous accompagnent dans la conception de vos solutions numériques et la formation de vos équipes.</p>
+        </div>
+        <a href="#" class="btn btn-gold" data-page="contact">Nous contacter →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE À PROPOS ==================== -->
+<section class="page" id="page-apropos">
+  <div class="pagehero">
+    <div class="container">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--gold2)">À propos</span>
+      <h1>ALL DIGITAL EVOLUTION</h1>
+      <p>Une entreprise numérique ambitieuse, au service de la transformation digitale des entreprises et des professionnels.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="grid g2" style="align-items:center">
+        <div>
+          <span class="eyebrow">Présentation</span>
+          <h2>Qui est ADE ?</h2>
+          <p style="color:var(--muted);margin-top:10px">ALL DIGITAL EVOLUTION, en abrégé <b>ADE</b>, est une entreprise numérique spécialisée dans la conception et la commercialisation de produits digitaux, la formation en ligne et la fourniture de services numériques professionnels. Nous croyons que chaque entreprise, quelle que soit sa taille, mérite des outils modernes, fiables et accessibles pour réussir à l'ère du numérique.</p>
+          <p style="color:var(--muted);margin-top:12px">Notre approche est simple : comprendre vos besoins, concevoir des solutions concrètes et vous accompagner jusqu'au résultat.</p>
+        </div>
+        <div class="card" style="background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;border:0">
+          <h3 style="color:#fff">Notre engagement</h3>
+          <p style="color:#c9d8ec">« Rendre le numérique utile, accessible et rentable pour tous nos clients. »</p>
+          <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+            <span style="background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;font-size:.85rem">Qualité</span>
+            <span style="background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;font-size:.85rem">Innovation</span>
+            <span style="background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;font-size:.85rem">Proximité</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt">
+    <div class="container">
+      <div class="center" style="margin-bottom:40px"><span class="eyebrow">Notre histoire</span><h2>Une aventure en évolution constante</h2></div>
+      <div class="timeline" style="max-width:720px;margin:0 auto">
+        <div class="tl-item"><h3>La genèse</h3><p>ADE naît d'un constat : de nombreuses entreprises et PME cherchent des outils digitaux fiables et des compétences pratiques, mais peinent à trouver des solutions adaptées à leur réalité.</p></div>
+        <div class="tl-item"><h3>La structuration</h3><p>L'entreprise s'organise autour de cinq départements complémentaires : Vente, Marketing, Finance, Informatique et Logistique, pour offrir un service complet et professionnel.</p></div>
+        <div class="tl-item"><h3>Le développement</h3><p>Lancement de la boutique de produits numériques et du catalogue de formations en ligne : ebooks, fichiers Excel automatisés, modèles, outils et formations vidéo.</p></div>
+        <div class="tl-item"><h3>Demain</h3><p>Vers une plateforme digitale internationale, avec un espace client, des paiements en ligne sécurisés et une communauté de apprenants toujours plus large.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="grid g2">
+        <div class="card reveal"><div class="ic">🔭</div><h3>Notre vision</h3><p>Devenir une référence numérique reconnue, capable d'accompagner des clients partout dans le monde avec des produits et services digitaux de haute qualité.</p></div>
+        <div class="card reveal"><div class="ic">🎯</div><h3>Notre mission</h3><p>Fournir aux entreprises et aux professionnels des outils numériques pratiques, des formations efficaces et des services digitaux qui génèrent des résultats mesurables.</p></div>
+      </div>
+      <div style="margin-top:44px">
+        <div class="center" style="margin-bottom:28px"><span class="eyebrow">Nos valeurs</span><h2>Ce qui guide chacune de nos actions</h2></div>
+        <div class="valeurs">
+          <div class="valeur"><b>Excellence</b><p>Nous visons la qualité dans chaque produit, chaque formation et chaque service livré.</p></div>
+          <div class="valeur"><b>Innovation</b><p>Nous restons à l'affût des meilleures pratiques et technologies du numérique.</p></div>
+          <div class="valeur"><b>Intégrité</b><p>Transparence, honnêteté et respect de nos engagements envers nos clients.</p></div>
+          <div class="valeur"><b>Accessibilité</b><p>Des solutions adaptées à tous les budgets, pensées pour les réalités des PME et des entrepreneurs.</p></div>
+          <div class="valeur"><b>Client d'abord</b><p>Votre réussite est notre réussite : nous vous accompagnons avant, pendant et après.</p></div>
+          <div class="valeur"><b>Ambition</b><p>Nous grandissons avec nos clients, avec l'ambition de rayonner à l'international.</p></div>
+        </div>
+      </div>
+      <div style="margin-top:44px">
+        <div class="center" style="margin-bottom:24px"><span class="eyebrow">Nos ambitions</span><h2>Cap sur l'avenir</h2></div>
+        <div class="grid g3">
+          <div class="card reveal"><div class="num">1</div><h3>Élargir le catalogue</h3><p>Enrichir continuellement notre offre de produits digitaux et de formations pour couvrir tous les besoins des entreprises.</p></div>
+          <div class="card reveal"><div class="num">2</div><h3>Digitaliser la plateforme</h3><p>Intégrer les paiements en ligne, un espace client et le téléchargement automatique des produits achetés.</p></div>
+          <div class="card reveal"><div class="num">3</div><h3>Rayonner à l'international</h3><p>Faire d'ADE une marque numérique de confiance, présente sur plusieurs marchés et auprès de milliers de clients.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE DÉPARTEMENTS ==================== -->
+<section class="page" id="page-departements">
+  <div class="pagehero">
+    <div class="container">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--gold2)">Organisation</span>
+      <h1>Nos départements</h1>
+      <p>Cinq pôles complémentaires qui travaillent ensemble pour vous offrir un service complet, réactif et professionnel.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid g3">
+        <div class="card reveal"><div class="ic">🤝</div><h3>Vente</h3><p>Le département Vente assure la commercialisation des produits numériques et des services d'ADE. Il conseille les clients, identifie leurs besoins et garantit une expérience d'achat simple et satisfaisante.</p><span class="tag">Commercialisation</span></div>
+        <div class="card reveal"><div class="ic">📣</div><h3>Marketing</h3><p>Le département Marketing pilote la communication, la publicité et le développement de la marque ADE. Il fait connaître nos produits et formations auprès du bon public, sur les bons canaux digitaux.</p><span class="tag">Communication & marque</span></div>
+        <div class="card reveal"><div class="ic">📊</div><h3>Finance</h3><p>Le département Finance assure la gestion financière de l'entreprise et le suivi des performances. Il garantit la santé économique d'ADE et la fiabilité de nos opérations commerciales.</p><span class="tag">Gestion & performance</span></div>
+        <div class="card reveal"><div class="ic">💻</div><h3>Informatique</h3><p>Le département Informatique est le moteur technique d'ADE : développement des solutions, veille technologique, création des outils numériques et support technique aux clients.</p><span class="tag">Développement & tech</span></div>
+        <div class="card reveal"><div class="ic">📦</div><h3>Logistique</h3><p>Le département Logistique organise et gère les opérations : livraison des produits digitaux, coordination des projets, suivi des commandes et fluidité de l'ensemble des processus internes.</p><span class="tag">Opérations</span></div>
+        <div class="card reveal" style="background:linear-gradient(135deg,var(--navy),var(--navy3));border:0"><div class="ic" style="background:rgba(255,255,255,.12)">✨</div><h3 style="color:#fff">Une synergie au service du client</h3><p style="color:#c9d8ec">Chaque département contribue à la même mission : vous offrir des solutions numériques fiables, rapides et adaptées à vos objectifs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE BOUTIQUE ==================== -->
+<section class="page" id="page-boutique">
+  <div class="pagehero">
+    <div class="container">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--gold2)">Boutique</span>
+      <h1>Nos produits numériques</h1>
+      <p>Ebooks, fichiers Excel automatisés, modèles et outils professionnels, formations vidéo : téléchargez vos ressources en un clic.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="filtres" id="filtres">
+        <button class="filtre active" data-cat="tous">Tous les produits</button>
+        <button class="filtre" data-cat="Ebooks">Ebooks</button>
+        <button class="filtre" data-cat="Excel">Fichiers Excel automatisés</button>
+        <button class="filtre" data-cat="Modèles">Modèles & outils numériques</button>
+        <button class="filtre" data-cat="Formations">Formations vidéo</button>
+      </div>
+      <div class="grid g3" id="grille-produits"></div>
+      <p style="margin-top:34px;color:var(--muted);font-size:.9rem;background:var(--sky);padding:16px 20px;border-radius:12px">💡 <b>Bientôt disponible :</b> paiement en ligne sécurisé, espace client et téléchargement automatique de vos produits après achat. La boutique d'ADE évolue pour vous simplifier la vie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE FORMATIONS ==================== -->
+<section class="page" id="page-formations">
+  <div class="pagehero">
+    <div class="container">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--gold2)">Formations</span>
+      <h1>Nos formations en ligne</h1>
+      <p>Des formations pratiques, orientées résultats, conçues pour les entrepreneurs, les gestionnaires et les professionnels.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid g2" id="grille-formations"></div>
+      <div class="cta-band reveal" style="margin-top:50px">
+        <div><h2>Besoin d'une formation sur mesure ?</h2><p>Nous concevons des formations professionnelles adaptées à votre entreprise et à vos équipes.</p></div>
+        <a href="#" class="btn btn-gold" data-page="contact">Demander un programme →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE SERVICES ==================== -->
+<section class="page" id="page-services">
+  <div class="pagehero">
+    <div class="container">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--gold2)">Services</span>
+      <h1>Nos services digitaux</h1>
+      <p>Des solutions concrètes pour digitaliser, automatiser et faire croître votre activité.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid g3">
+        <div class="card reveal"><div class="ic">🧩</div><h3>Création de solutions numériques</h3><p>Conception de sites web, de plateformes et d'outils digitaux adaptés à votre activité, avec une attention particulière portée au design, à la performance et à l'expérience utilisateur.</p><span class="tag">Web & digital</span></div>
+        <div class="card reveal"><div class="ic">⚡</div><h3>Automatisation avec Excel</h3><p>Tableaux de bord, factures, gestion de stock, suivi financier : nous automatisons vos fichiers Excel pour vous faire gagner un temps précieux et réduire les erreurs.</p><span class="tag">Gain de temps</span></div>
+        <div class="card reveal"><div class="ic">🧭</div><h3>Accompagnement en gestion</h3><p>Structuration de votre gestion, mise en place d'outils de suivi, conseils en organisation financière et opérationnelle pour piloter votre entreprise avec clarté.</p><span class="tag">Conseil</span></div>
+        <div class="card reveal"><div class="ic">🎓</div><h3>Formation professionnelle</h3><p>Formations sur mesure pour vos équipes, en présentiel ou en ligne : Excel, comptabilité, outils numériques, gestion et Business Intelligence.</p><span class="tag">Montée en compétences</span></div>
+        <div class="card reveal"><div class="ic">🖥️</div><h3>Solutions informatiques</h3><p>Installation et configuration d'outils, assistance technique, sécurité de base et conseil en équipement pour un environnement de travail numérique fiable.</p><span class="tag">Support IT</span></div>
+        <div class="card reveal" style="background:var(--sky);border-color:var(--sky2)"><div class="ic" style="background:#fff">📞</div><h3>Discutons de votre projet</h3><p>Chaque besoin est unique. Parlons de vos objectifs et construisons ensemble la solution qui vous convient.</p><div style="margin-top:16px"><a href="#" class="btn btn-gold btn-sm" data-page="contact">Demander un devis</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE CONTACT ==================== -->
+<section class="page" id="page-contact">
+  <div class="pagehero">
+    <div class="container">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--gold2)">Contact</span>
+      <h1>Parlons de votre projet</h1>
+      <p>Une question sur un produit, une formation ou un service ? Notre équipe vous répond rapidement.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container contact-grid">
+      <div>
+        <h2 style="margin-bottom:22px">Nos coordonnées</h2>
+        <div class="info-item"><div class="ic">✉️</div><div><b>E-mail</b><a href="mailto:contact.alldigitalevolution@gmail.com">contact.alldigitalevolution@gmail.com</a></div></div>
+        <div class="info-item"><div class="ic">🌐</div><div><b>Site web</b><a href="https://alldigitalevolution.com" target="_blank" rel="noopener">alldigitalevolution.com</a></div></div>
+        <div class="info-item"><div class="ic">💬</div><div><b>WhatsApp Business</b><a href="https://wa.me/" target="_blank" rel="noopener">Discutez avec notre équipe</a></div></div>
+        <div style="margin-top:26px">
+          <b style="color:var(--navy)">Suivez-nous</b>
+          <div class="socials">
+            <a class="social" href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4v7h3.1z"/></svg></a>
+            <a class="social" href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 3c.3 1.7 1.5 3 3.4 3.2v3c-1.4 0-2.6-.4-3.7-1.1v6.4c0 3.4-2.4 5.5-5.4 5.5-2.9 0-5.3-2.1-5.3-5.2 0-3.2 2.8-5.5 6-5.1v3.1c-1.6-.5-3 .4-3 2 0 1.3 1 2.2 2.3 2.2 1.4 0 2.4-1 2.4-2.6V3h3.3z"/></svg></a>
+            <a class="social" href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2c-.2-1.4-.9-2.1-2.3-2.3C17.4 4.6 12 4.6 12 4.6s-5.4 0-7.3.3c-1.4.2-2.1.9-2.3 2.3C2.1 9 2.1 12 2.1 12s0 3 .3 4.8c.2 1.4.9 2.1 2.3 2.3 1.9.3 7.3.3 7.3.3s5.4 0 7.3-.3c1.4-.2 2.1-.9 2.3-2.3.3-1.8.3-4.8.3-4.8s0-3-.3-4.8zM9.9 15.3V8.7l6 3.3-6 3.3z"/></svg></a>
+            <a class="social" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 20.5H3.4V9.2h3.5v11.3zM5.2 7.7c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm15.3 12.8h-3.5v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.6H9.6V9.2h3.4v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3v6.3z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <form class="form" id="form-contact">
+        <h2 style="margin-bottom:18px">Envoyez-nous un message</h2>
+        <div class="ok" id="form-ok">✅ Merci ! Votre message a bien été préparé. Nous revenons vers vous très rapidement.</div>
+        <label for="f-nom">Nom complet</label>
+        <input id="f-nom" type="text" placeholder="Votre nom" required />
+        <label for="f-email">E-mail</label>
+        <input id="f-email" type="email" placeholder="vous@exemple.com" required />
+        <label for="f-sujet">Sujet</label>
+        <select id="f-sujet">
+          <option>Question sur un produit</option>
+          <option>Question sur une formation</option>
+          <option>Demande de devis (services)</option>
+          <option>Partenariat</option>
+          <option>Autre</option>
+        </select>
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" rows="5" placeholder="Décrivez votre besoin..." required></textarea>
+        <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ MODAL FICHE PRODUIT ============ -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#" data-page="accueil">
+          <div class="logo-mark">ADE</div>
+          <div class="logo-text"><b>ALL DIGITAL EVOLUTION</b><span>Évolution numérique</span></div>
+        </a>
+        <p class="foot-desc">Produits numériques, formations en ligne et services digitaux pour la réussite des entreprises et des professionnels.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="#" data-page="accueil">Accueil</a>
+        <a href="#" data-page="apropos">À propos</a>
+        <a href="#" data-page="departements">Nos départements</a>
+        <a href="#" data-page="contact">Contact</a>
+      </div>
+      <div>
+        <h4>Nos offres</h4>
+        <a href="#" data-page="boutique">Boutique digitale</a>
+        <a href="#" data-page="formations">Formations en ligne</a>
+        <a href="#" data-page="services">Services digitaux</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:contact.alldigitalevolution@gmail.com">contact.alldigitalevolution@gmail.com</a>
+        <a href="https://alldigitalevolution.com" target="_blank" rel="noopener">alldigitalevolution.com</a>
+        <div class="socials" style="margin-top:14px">
+          <a class="social" href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4v7h3.1z"/></svg></a>
+          <a class="social" href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M16.6 3c.3 1.7 1.5 3 3.4 3.2v3c-1.4 0-2.6-.4-3.7-1.1v6.4c0 3.4-2.4 5.5-5.4 5.5-2.9 0-5.3-2.1-5.3-5.2 0-3.2 2.8-5.5 6-5.1v3.1c-1.6-.5-3 .4-3 2 0 1.3 1 2.2 2.3 2.2 1.4 0 2.4-1 2.4-2.6V3h3.3z"/></svg></a>
+          <a class="social" href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M21.6 7.2c-.2-1.4-.9-2.1-2.3-2.3C17.4 4.6 12 4.6 12 4.6s-5.4 0-7.3.3c-1.4.2-2.1.9-2.3 2.3C2.1 9 2.1 12 2.1 12s0 3 .3 4.8c.2 1.4.9 2.1 2.3 2.3 1.9.3 7.3.3 7.3.3s5.4 0 7.3-.3c1.4-.2 2.1-.9 2.3-2.3.3-1.8.3-4.8.3-4.8s0-3-.3-4.8zM9.9 15.3V8.7l6 3.3-6 3.3z"/></svg></a>
+          <a class="social" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M6.9 20.5H3.4V9.2h3.5v11.3zM5.2 7.7c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm15.3 12.8h-3.5v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.6H9.6V9.2h3.4v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3v6.3z"/></svg></a>
+          <a class="social" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.2.3 0 .6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.2.1.4.1.5-.1l.8-.9c.2-.3.4-.2.6-.1l2.1 1c.2.1.4.2.4.3.1.1.1.6-.1 1.3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="annee"></span> ALL DIGITAL EVOLUTION (ADE). Tous droits réservés.</span>
+      <span>alldigitalevolution.com — L'évolution par le numérique</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ DONNÉES PRODUITS ============ */
+const PRODUITS = [
+  {titre:"Guide de la gestion financière des PME", cat:"Ebooks", prix:"15 000 GNF", classe:"t-ebook", icone:"📘", desc:"Un ebook pratique pour maîtriser la gestion financière d'une petite ou moyenne entreprise, du suivi de trésorerie à l'analyse des résultats.",
+   points:["Comprendre les fondamentaux de la trésorerie","Structurer le suivi de ses recettes et dépenses","Analyser la rentabilité de son activité","Modèles et check-lists inclus"]},
+  {titre:"Marketing digital pour entrepreneurs", cat:"Ebooks", prix:"12 000 GNF", classe:"t-ebook", icone:"📗", desc:"Apprenez à promouvoir votre activité en ligne : réseaux sociaux, contenu, publicité et fidélisation des clients.",
+   points:["Choisir les bons canaux digitaux","Créer du contenu qui vend","Lancer sa première campagne publicitaire","Fidéliser sa clientèle"]},
+  {titre:"Tableau de bord financier automatisé", cat:"Excel", prix:"25 000 GNF", classe:"t-excel", icone:"📊", desc:"Un fichier Excel entièrement automatisé : entrez vos données, le tableau de bord se met à jour instantanément avec graphiques et indicateurs clés.",
+   points:["Suivi des recettes et dépenses","Graphiques automatiques","Indicateurs de rentabilité","Notice d'utilisation incluse"]},
+  {titre:"Gestion de stock automatisée", cat:"Excel", prix:"20 000 GNF", classe:"t-excel", icone:"📦", desc:"Pilotez vos stocks en temps réel : entrées, sorties, alertes de réapprovisionnement et valorisation automatique.",
+   points:["Suivi des mouvements de stock","Alertes de seuil minimum","Valorisation automatique du stock","Rapports mensuels prêts à l'emploi"]},
+  {titre:"Modèle de facture professionnel", cat:"Modèles", prix:"8 000 GNF", classe:"t-modele", icone:"🧾", desc:"Un modèle de facture moderne et professionnel, personnalisable avec votre logo et vos couleurs, prêt à envoyer à vos clients.",
+   points:["Design moderne et épuré","Calculs automatiques (TVA, remises)","Personnalisable avec votre identité","Formats Word et Excel"]},
+  {titre:"Kit modèles de gestion d'entreprise", cat:"Modèles", prix:"30 000 GNF", classe:"t-modele", icone:"🗂️", desc:"Un pack complet de modèles : factures, devis, plannings, suivi de clients, budget prévisionnel et procès-verbaux.",
+   points:["Plus de 10 modèles prêts à l'emploi","Budget prévisionnel automatisé","Suivi de clients et de devis","Mises à jour incluses"]},
+  {titre:"Formation Excel : les bases essentielles", cat:"Formations", prix:"35 000 GNF", classe:"t-video", icone:"🎬", desc:"Une formation vidéo progressive pour maîtriser Excel : formules, tableaux, mise en forme et premiers tableaux de bord.",
+   points:["Vidéos courtes et pratiques","Exercices concrets","Accès illimité","Certificat de suivi"]},
+  {titre:"Formation Tableaux de bord Excel", cat:"Formations", prix:"50 000 GNF", classe:"t-video", icone:"📈", desc:"Concevez des tableaux de bord professionnels qui impressionnent : TCD, graphiques dynamiques et automatisation.",
+   points:["Tableaux croisés dynamiques","Graphiques dynamiques","Automatisation des rapports","Cas pratiques réels"]},
+  {titre:"Pack Complet entrepreneur digital", cat:"Formations", prix:"75 000 GNF", classe:"t-video", icone:"🚀", desc:"Le pack ultime : formations, ebooks, modèles et outils pour lancer et développer votre activité numérique.",
+   points:["Toutes les formations du catalogue","Tous les ebooks et modèles","Accès prioritaire au support","Économisez plus de 40%"]}
+];
+
+const FORMATIONS = [
+  {titre:"Excel et gestion financière", duree:"4 semaines", niveau:"Débutant à intermédiaire", desc:"Maîtrisez Excel au service de votre gestion financière : budgets, suivi de trésorerie, tableaux de bord et automatisation des calculs.",
+   prog:["Les fondamentaux d'Excel (formules, fonctions)","Construction d'un budget automatisé","Suivi de trésorerie et de recettes/dépenses","Tableaux de bord financiers","Automatisation et bonnes pratiques"]},
+  {titre:"Comptabilité et SYSCOHADA", duree:"6 semaines", niveau:"Intermédiaire", desc:"Comprenez les principes du référentiel SYSCOHADA : journal, grand livre, balance, états financiers et suivi comptable de votre activité.",
+   prog:["Fondamentaux de la comptabilité SYSCOHADA","Journal, grand livre et balance","Écritures courantes","Bilan, compte de résultat et annexes","Études de cas pratiques"]},
+  {titre:"Gestion des PME", duree:"5 semaines", niveau:"Tous niveaux", desc:"Apprenez à structurer et piloter une petite ou moyenne entreprise : organisation, gestion des équipes, opérations et performance.",
+   prog:["Structurer son organisation","Gestion des achats et des stocks","Pilotage des équipes","Suivi de la performance","Plan d'action concret pour sa PME"]},
+  {titre:"Business Intelligence", duree:"6 semaines", niveau:"Intermédiaire à avancé", desc:"Transformez vos données en décisions : collecte, analyse, visualisation et tableaux de bord décisionnels avec les outils modernes.",
+   prog:["Comprendre la démarche BI","Préparation et nettoyage des données","Analyse et indicateurs clés (KPI)","Visualisation et dashboards","Restitution auprès des décideurs"]},
+  {titre:"Informatique et compétences numériques", duree:"4 semaines", niveau:"Débutant", desc:"Gagnez en aisance numérique : outils bureautiques, collaboration en ligne, sécurité de base et bons usages du digital au travail.",
+   prog:["Maîtrise de l'ordinateur et des outils bureautiques","Travail collaboratif en ligne","Sécurité numérique et sauvegardes","Communication digitale professionnelle","Organisation efficace de son espace de travail"]}
+];
+
+/* ============ RENDU PRODUITS ============ */
+const fmt = p => `<div class="card produit reveal">
+  <div class="thumb ${p.classe}"><span class="badge-c">${p.cat}</span><span style="font-size:3rem">${p.icone}</span></div>
+  <h3 style="font-size:1.05rem">${p.titre}</h3>
+  <p>${p.desc.length>110?p.desc.slice(0,110)+"…":p.desc}</p>
+  <div class="prix"><b>${p.prix}</b><button class="btn btn-navy btn-sm" data-produit="${p.titre}">Voir la fiche</button></div>
+</div>`;
+
+function afficherProduits(cat){
+  const liste = cat==="tous"?PRODUITS:PRODUITS.filter(p=>p.cat===cat);
+  document.getElementById("grille-produits").innerHTML = liste.map(fmt).join("");
+  observerReveal();
+}
+document.getElementById("home-produits").innerHTML = PRODUITS.slice(0,4).map(fmt).join("");
+afficherProduits("tous");
+
+/* ============ RENDU FORMATIONS ============ */
+const fmtF = (f,i) => `<div class="card formation reveal">
+  <h3>${f.titre}</h3>
+  <p style="color:var(--muted);margin-top:8px">${f.desc}</p>
+  <div class="meta"><span>⏱ ${f.duree}</span><span>🎯 ${f.niveau}</span><span>🎥 100% en ligne</span></div>
+  <div class="programme"><b style="color:var(--navy);font-size:.92rem">Au programme :</b><ul>${f.prog.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+</div>`;
+document.getElementById("grille-formations").innerHTML = FORMATIONS.map(fmtF).join("");
+document.getElementById("home-formations").innerHTML = FORMATIONS.slice(0,3).map(f=>`<div class="card reveal"><div class="ic">🎓</div><h3>${f.titre}</h3><p>${f.desc.slice(0,100)}…</p><span class="tag">⏱ ${f.duree}</span></div>`).join("");
+
+/* ============ MODAL FICHE PRODUIT ============ */
+const modalBg=document.getElementById("modal-bg"),modal=document.getElementById("modal");
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-produit]");
+  if(b){
+    const p=PRODUITS.find(x=>x.titre===b.dataset.produit);
+    modal.innerHTML=`<button class="fermer" onclick="document.getElementById('modal-bg').classList.remove('open')">✕</button>
+      <div class="thumb ${p.classe}" style="height:120px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;border-radius:12px"><span style="font-size:2.6rem">${p.icone}</span></div>
+      <span class="cat">${p.cat}</span><h3>${p.titre}</h3>
+      <p style="color:var(--muted);margin-top:8px">${p.desc}</p>
+      <ul class="fiches">${p.points.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <b style="color:var(--navy);font-size:1.3rem">${p.prix}</b>
+        <a class="btn btn-gold" href="mailto:contact.alldigitalevolution@gmail.com?subject=Commande : ${encodeURIComponent(p.titre)}">Commander ce produit</a>
+      </div>`;
+    modalBg.classList.add("open");
+  }
+  if(e.target===modalBg) modalBg.classList.remove("open");
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modalBg.classList.remove("open")});
+
+/* ============ FILTRES BOUTIQUE ============ */
+document.getElementById("filtres").addEventListener("click",e=>{
+  const f=e.target.closest(".filtre"); if(!f) return;
+  document.querySelectorAll(".filtre").forEach(x=>x.classList.remove("active"));
+  f.classList.add("active");
+  afficherProduits(f.dataset.cat);
+});
+
+/* ============ NAVIGATION SPA ============ */
+function goPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page=document.getElementById("page-"+id)||document.getElementById("page-accueil");
+  page.classList.add("active");
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("active",a.dataset.page===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  history.replaceState(null,"","#"+id);
+  document.getElementById("menu").classList.remove("open");
+  document.getElementById("burger").classList.remove("open");
+  observerReveal();
+}
+document.addEventListener("click",e=>{
+  const l=e.target.closest("[data-page]");
+  if(l){e.preventDefault();goPage(l.dataset.page);}
+});
+const burger=document.getElementById("burger"),menu=document.getElementById("menu");
+burger.addEventListener("click",()=>{burger.classList.toggle("open");menu.classList.toggle("open")});
+
+/* ============ RÉVÉLATION AU SCROLL ============ */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+},{threshold:.12});
+function observerReveal(){document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el))}
+observerReveal();
+
+/* ============ FORMULAIRE ============ */
+document.getElementById("form-contact").addEventListener("submit",e=>{
+  e.preventDefault();
+  document.getElementById("form-ok").style.display="block";
+  e.target.reset();
+});
+
+/* ============ DIVERS ============ */
+document.getElementById("annee").textContent=new Date().getFullYear();
+const initial=(location.hash||"#accueil").slice(1);
+goPage(["accueil","apropos","departements","boutique","formations","services","contact"].includes(initial)?initial:"accueil");
+</script>
+</body>
+</html>
